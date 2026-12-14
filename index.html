@@ -23,11 +23,12 @@
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
 }
 :root, :root[data-theme="light"], :root[data-theme="dark"] {
-  /* 매트 블랙·그레이: 검정 바탕에 회색 단계만 쓰고, 색은 할인 금액의 붉은색 하나만 남긴다 */
-  --bg: #0D0D0E; --surface: #18181A; --ink: #ECECE8; --muted: #9B9B97; --line: #2A2A2D; --chip: #242427;
-  --brand: #E4E4DF; --brand-ink: #111112; --sale: #FF5B4A; --ok: #63CF92; --art: #232326;
-  --car: #8C8C88; --car-glass: #4A4A4E; --car-tire: #050506;
-  color-scheme: dark;
+  /* 밝은 판: 흰 상자 + 연한 쿨그레이 카드, 진한 남색 글자, 파란 강조, 할인은 빨강 (상담 안내 페이지와 같은 색) */
+  --bg: #FFFFFF; --surface: #F5F7FA; --ink: #111827; --muted: #6B7684; --line: #E6EAF0; --chip: #EBEFF4;
+  --brand: #2563EB; --brand-ink: #FFFFFF; --sale: #F04438; --ok: #0E9F6E; --art: #EEF2F7;
+  --car: #26364F; --car-glass: #9FB3D1; --car-tire: #111A29;
+  --navy: #0E1A33; --page: #F4F4F4;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -305,13 +306,69 @@ h1 .grad { font-style: normal; }
 @keyframes glow-a { to { transform: translate(60%, 30%) scale(1.15); } }
 @keyframes glow-b { to { transform: translate(-70%, -25%) scale(.9); } }
 @keyframes char-in { 0% { opacity: 0; transform: translateY(12px); filter: blur(6px); } 7% { opacity: 1; transform: none; filter: none; } 80% { opacity: 1; transform: none; filter: none; } 88%, 100% { opacity: 0; transform: translateY(-6px); filter: blur(4px); } }
+
+/* ===== 밝은 판 (사용자 요청 2026-12-14 17시 24분: "할인표도 상담 안내와 비슷한 느낌의 UI로") ===== */
+/* 배치: 양옆 연회색 #F4F4F4 위에 최대 폭 1280 흰 상자 (배경 그라데이션으로 가운데 1280 만 흰색), 휴대폰에서는 한 열 */
+body { background: linear-gradient(90deg, var(--page) calc(50% - 640px), var(--bg) calc(50% - 640px), var(--bg) calc(50% + 640px), var(--page) calc(50% + 640px)); }
+:root { --gut: 20px; }
+@media (min-width: 768px) { :root { --gut: 32px; } }
+@media (min-width: 1100px) { :root { --gut: 48px; } }
+.wrap { max-width: 1280px; padding-left: max(var(--gut), env(safe-area-inset-left, 0px)); padding-right: max(var(--gut), env(safe-area-inset-right, 0px)); }
+body::before { display: none; }
+body { margin: 0; }
+/* 머리말: 흰 반투명 고정 줄 */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; padding: 0; }
+.top .wrap { min-height: 64px; padding-top: 12px; padding-bottom: 12px; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--line); }
+.logo svg { width: 34px; height: 34px; border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 6px 14px rgba(37, 99, 235, .3); }
+.logo-word { font-size: 20px; }
+.logo-word b { color: var(--brand); }
+.to-consult { border: 0; background: var(--brand); color: #fff; box-shadow: 0 6px 14px rgba(37, 99, 235, .25); }
+.to-consult:hover { background: #1D4ED8; }
+/* 슬로건: 상담 안내 슬라이드와 같은 남색 카드 */
+.intro { padding-block: 24px 16px; }
+.motto { border: 0; border-radius: 22px; background: radial-gradient(120% 140% at 85% -20%, #1E3A7A 0%, var(--navy) 55%, #0A1226 100%); box-shadow: 0 18px 40px rgba(14, 26, 51, .18); }
+.motto-glow.a { background: #2563EB; opacity: .45; }
+.motto-glow.b { background: #5B9DFF; opacity: .22; }
+.motto p:first-of-type { color: #AFC0E4; }
+.motto p + p { color: #FFFFFF; }
+.motto .hl { color: #7FB2FF; }
+.contact-line { color: var(--ink); }
+.updated { background: var(--surface); }
+/* 브랜드 탭: 흰 카드 + 메탈 머리글자 */
+.brand { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 2px 10px rgba(17, 24, 39, .04); }
+.brand:hover { border-color: #C9D3E1; }
+.b-chip { width: 26px; height: 26px; border-radius: 8px; color: #1D4ED8; font-weight: 800;
+  background: linear-gradient(155deg, #FFFFFF 0%, #E7ECF3 34%, #C4CEDC 50%, #EEF2F8 66%, #B7C3D4 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 2px rgba(70, 90, 125, .3), 0 2px 5px rgba(28, 45, 80, .18); text-shadow: 0 1px 0 rgba(255,255,255,.9); }
+.brand[aria-current="page"] { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 10px 24px rgba(14, 26, 51, .2); }
+.brand[aria-current="page"] .b-chip { color: #fff; text-shadow: 0 1px 1px rgba(8, 25, 80, .5);
+  background: linear-gradient(155deg, #9CC2FF 0%, #4F8BF7 30%, #1F55D6 52%, #3B7BF0 68%, #1A43B0 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 6px rgba(37, 99, 235, .4); }
+.brand[aria-current="page"] .b-max { color: #fff; }
+.brand[aria-current="page"] .b-max b { color: #FF8A80; }
+/* 차종 카드·상세: 흰 카드 + 얇은 테두리, 사진 칸은 연한 쿨그레이 */
+.card { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 10px 10px 14px; box-shadow: 0 2px 10px rgba(17, 24, 39, .04); transition: transform .2s, box-shadow .2s, border-color .15s; }
+.card:hover { border-color: #C9D3E1; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(17, 24, 39, .08); }
+.card-art, .hero-art { background: linear-gradient(180deg, #F3F6FA 0%, #E8EDF4 100%); border-radius: 12px; }
+.card-go { color: var(--brand); }
+.hero, .panel { background: var(--bg); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 2px 10px rgba(17, 24, 39, .04); }
+.back { background: var(--surface); border-radius: 999px; }
+.stock-sum { background: var(--surface); border-radius: 999px; }
+.perks li::before { color: var(--brand); }
+/* 아래 상담 줄: 상자 폭 안의 흰 반투명 줄. 전화 걸기 = 진회색, 상담 예약 = 파랑, 카카오톡 = 노랑 */
+.callbar { background: transparent; color: var(--ink); padding: 0; pointer-events: none; }
+.callbar .wrap { pointer-events: auto; padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); border-top: 1px solid var(--line); }
+.who span { color: var(--muted); opacity: 1; }
+.acts button, .acts a { height: 44px; border-radius: 12px; font-weight: 700; }
+.acts a { background: #1F2937; color: #fff; }
+.acts a.book { background: var(--brand); color: #fff; box-shadow: 0 6px 14px rgba(37, 99, 235, .25); }
+.acts a.kakao { background: #FEE500; color: #191919; }
 </style>
 
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#bmw" aria-label="김대리의 차 이야기 첫 화면">
       <!-- 로고 (사이트 이름은 2026-12-14 에 "김대리의 차 이야기"로 바꿈. 그림은 그대로): 레이더 화면(동심원 + 훑는 부채꼴)에 할인을 뜻하는 붉은 점 하나 -->
-      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3D8BFF"/><stop offset="1" stop-color="#2F76F2"/></linearGradient></defs>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CC2FF"/><stop offset=".3" stop-color="#4F8BF7"/><stop offset=".52" stop-color="#1F55D6"/><stop offset=".68" stop-color="#3B7BF0"/><stop offset="1" stop-color="#1A43B0"/></linearGradient></defs>
         <rect width="32" height="32" rx="9" style="fill:var(--brand)"/>
         <circle cx="16" cy="16" r="10" style="fill:none;stroke:var(--brand-ink);stroke-width:1.6;opacity:.45"/>
         <circle cx="16" cy="16" r="5.2" style="fill:none;stroke:var(--brand-ink);stroke-width:1.6;opacity:.7"/>
