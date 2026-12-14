@@ -241,9 +241,9 @@ h3 { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; }
 .acts a { background: var(--brand); color: var(--brand-ink); }
 .acts a.kakao { gap: 6px; background: #FEE500; color: #191919; }
 .acts a.book { background: #2F76F2; color: #fff; }
-/* 휴대폰에서는 번호 복사를 빼고, 전화 걸기·카카오톡 문의를 오른쪽에 붙인다 (사용자 요청 2026-12-14 16시 52분) */
+/* 번호 복사 버튼은 모든 화면에서 숨기고(사용자 요청 2026-12-14: 휴대폰과 PC 동일하게), 버튼들은 오른쪽에 붙인다. 전화번호 글자는 눌러서 선택·복사할 수 있다 */
 .acts { margin-left: auto; }
-@media (max-width: 640px) { #copy { display: none; } }
+#copy { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .card, .brand, .back { transition: background-color .15s, border-color .15s; }
