@@ -240,6 +240,7 @@ h3 { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; }
 .acts button { background: transparent; border-color: var(--muted); color: var(--bg); }
 .acts a { background: var(--brand); color: var(--brand-ink); }
 .acts a.kakao { gap: 6px; background: #FEE500; color: #191919; }
+.acts a.book { background: #2F76F2; color: #fff; }
 /* 휴대폰에서는 번호 복사를 빼고, 전화 걸기·카카오톡 문의를 오른쪽에 붙인다 (사용자 요청 2026-12-14 16시 52분) */
 .acts { margin-left: auto; }
 @media (max-width: 640px) { #copy { display: none; } }
@@ -274,9 +275,6 @@ h1 .grad { font-style: normal; }
 .ways li:nth-child(2)::before { background: var(--g2); }
 .ways li:nth-child(3)::before { background: var(--g3); }
 .ways li:nth-child(4)::before { background: #63CF92; }
-/* 상담 버튼은 로고 바로 옆으로 옮기고 은빛으로 (사용자 요청 2026-12-14: "상담 문의하기 버튼도 신차레이더 옆으로 옮겨주고 색상 바꿔줘") */
-.top .cta { height: 38px; padding: 0 14px; font-size: 14px; background: var(--blue); color: #fff; }
-.top .cta:hover { filter: brightness(1.08); }
 .intro-right .intro-side { order: 4; margin-left: auto; justify-content: flex-end; }
 
 /* 움직이는 문구 칸: 불빛이 천천히 번지는 바탕 위로 문구가 글자 하나씩 천천히 나타났다가 사라지기를 되풀이한다 (자동차 그림은 사용자 요청으로 뺐다) */
@@ -320,7 +318,6 @@ h1 .grad { font-style: normal; }
       </svg>
       <span class="logo-word" aria-hidden="true">김대리의 <b>차 이야기</b></span>
     </a>
-    <a class="cta" href="tel:01051879400">상담 문의하기 <span aria-hidden="true">›</span></a>
     <span class="mark-sub">매일 업데이트하는 신차 할인 정보</span>
   </div>
 </header>
@@ -363,6 +360,8 @@ h1 .grad { font-style: normal; }
     <div class="acts">
       <button type="button" id="copy">번호 복사</button>
       <a href="tel:01051879400">전화 걸기</a>
+      <!-- 상담 예약: 사용자가 준 네이버 예약 주소 (2026-12-14) -->
+      <a class="book" href="https://naver.me/GFssQSyo" target="_blank" rel="noopener">상담 예약</a>
       <!-- 카카오톡 문의: 사용자가 준 본인 오픈채팅 주소 (2026-12-14). 카카오 로고는 쓰지 않고 말풍선 그림만 -->
       <a class="kakao" href="https://open.kakao.com/o/sTOyVqUg" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 3C5.6 3 2 5.8 2 9.3c0 2.2 1.4 4.1 3.6 5.2l-.7 2.9c-.1.3.3.6.6.4l3.400-2.300c.4 0 .7.100 1.100.100 4.4 0 8-2.800 8-6.300S14.4 3 10 3z" fill="currentColor"/></svg>카카오톡 문의</a>
     </div>
