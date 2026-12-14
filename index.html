@@ -243,6 +243,9 @@ h3 { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; }
 .acts a.book { background: #2F76F2; color: #fff; }
 /* 번호 복사 버튼은 모든 화면에서 숨기고(사용자 요청 2026-12-14: 휴대폰과 PC 동일하게), 버튼들은 오른쪽에 붙인다. 전화번호 글자는 눌러서 선택·복사할 수 있다 */
 .acts { margin-left: auto; }
+.to-consult { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+.to-consult:hover { background: var(--surface); }
+@media (max-width: 640px) { .to-consult { order: 2; } .top .mark-sub { order: 3; flex-basis: 100%; } }
 #copy { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -319,6 +322,8 @@ h1 .grad { font-style: normal; }
       <span class="logo-word" aria-hidden="true">김대리의 <b>차 이야기</b></span>
     </a>
     <span class="mark-sub">매일 업데이트하는 신차 할인 정보</span>
+    <!-- 상담 안내 페이지로 가는 링크 (사용자 요청 2026-12-14: 상담 예약 랜딩 페이지를 별도 페이지로 두고 할인표에서 연결) -->
+    <a class="to-consult" href="https://newcarstory.com/consult/">상담 안내 <span aria-hidden="true">›</span></a>
   </div>
 </header>
 
