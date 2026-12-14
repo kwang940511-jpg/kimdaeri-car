@@ -89,6 +89,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (min-width: 900px) { .top-nav { display: flex; } }
 .top-nav a { height: 36px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; color: var(--sub); }
 .top-nav a:hover { background: var(--soft); color: var(--ink); }
+.top-nav a.nav-table { color: var(--accent); font-weight: 800; }
+@media (min-width: 900px) { #table-link { display: none; } }
 .top-acts { display: flex; align-items: center; gap: 6px; }
 .chip-link { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--sub); }
 .chip-link:hover { background: var(--soft); color: var(--ink); }
@@ -131,10 +133,20 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .s-btn.ghost:hover { background: rgba(255, 255, 255, .08); }
 .s-btn.solid { background: #fff; color: var(--navy); }
 .s-btn.solid:hover { background: #E8EEFC; }
-.slide.intro .s-title { font-size: 24px; max-width: 15em; }
-.slide.intro .s-list { margin: auto 0 18px; padding: 18px 0 0; list-style: none; display: grid; gap: 8px; position: relative; z-index: 1; color: #DCE6FF; font-size: 14px; }
-.slide.intro .s-list li { display: flex; gap: 8px; align-items: flex-start; }
-.slide.intro .s-list li::before { content: ""; flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: rgba(91, 157, 255, .25) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BFD4FF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 11px no-repeat; }
+.slide.intro .s-title { font-size: 26px; }
+.s-brands { margin: 14px 0 14px; padding: 0; list-style: none; display: grid; position: relative; z-index: 1; border-top: 1px solid rgba(255, 255, 255, .12); }
+.s-brands li { border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.s-brands a, .s-brands li.sk { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 2px; }
+.s-brands a:hover { background: rgba(255, 255, 255, .05); }
+.s-brands .chip { flex: 0 0 auto; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; color: #1D4ED8; font-size: 12.5px; font-weight: 800; text-shadow: 0 1px 0 rgba(255, 255, 255, .9);
+  background: linear-gradient(155deg, #FFFFFF 0%, #E7ECF3 34%, #C4CEDC 50%, #EEF2F8 66%, #B7C3D4 100%); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 2px rgba(70, 90, 125, .3), 0 2px 6px rgba(0, 0, 0, .3); }
+.s-brands .bn { flex: 1 1 auto; min-width: 0; font-size: 15px; font-weight: 700; }
+.s-brands .bm { flex: 0 0 auto; text-align: right; font-variant-numeric: tabular-nums; color: #AFC0E4; font-size: 12px; }
+.s-brands .bm b { color: #FF7A6E; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; margin-left: 4px; }
+.s-brands .go { flex: 0 0 auto; color: #6F82AB; font-size: 18px; line-height: 1; }
+.s-brands li.sk span { color: #6F82AB; font-size: 15px; font-weight: 700; }
+.slide.intro .s-btns { margin-top: auto; }
+.slide.intro .s-btn.solid { flex: 1.4 1 0; gap: 6px; }
 .dots { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 14px; }
 .dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: #D3D9E2; transition: width .25s, background-color .25s; }
 .dots button[aria-current="true"] { width: 20px; background: var(--ink); }
@@ -296,7 +308,7 @@ a:hover .thumb .play { transform: scale(1.08); }
       <span>김대리의 <b>차 이야기</b></span>
     </a>
     <nav class="top-nav" aria-label="이 페이지">
-      <a href="#videos">영상</a><a href="#faq">자주 묻는 질문</a><a href="#consultation-form">상담 신청</a>
+      <a class="js-home nav-table" href="https://newcarstory.com/">할인표</a><a href="#videos">영상</a><a href="#faq">자주 묻는 질문</a><a href="#consultation-form">상담 신청</a>
     </nav>
     <div class="top-acts">
       <a class="chip-link" id="table-link" href="https://newcarstory.com/">할인표</a>
@@ -316,16 +328,15 @@ a:hover .thumb .play { transform: scale(1.08); }
       </div>
       <div class="track" id="track" tabindex="0" aria-label="이번 달 할인 차량">
         <article class="slide intro">
-          <span class="badge">리스 · 장기렌트 · 할부 · 현금</span>
-          <p class="s-title">할인 금액부터 공개하고<br>상담은 편하게</p>
-          <ul class="s-list">
-            <li>BMW · 벤츠 · 현대 · 기아 · 제네시스 할인을 매일 아침 업데이트</li>
-            <li>즉시출고 재고를 함께 보여 드려요</li>
-            <li>네이버 폼 · 카카오톡으로 원할 때만 문의</li>
+          <span class="badge" id="intro-badge">오늘의 할인표</span>
+          <p class="s-title">이번 달 신차 할인표</p>
+          <p class="s-sub">브랜드별 최대 할인 · 평일 아침마다 업데이트</p>
+          <ul class="s-brands" id="brand-max">
+            <li class="sk"><span>BMW</span></li><li class="sk"><span>벤츠</span></li><li class="sk"><span>현대</span></li><li class="sk"><span>기아</span></li><li class="sk"><span>제네시스</span></li>
           </ul>
           <div class="s-btns">
-            <a class="s-btn ghost js-home" href="https://newcarstory.com/">할인표 보기</a>
-            <a class="s-btn solid" href="#consultation-form">상담 신청</a>
+            <a class="s-btn solid js-home" href="https://newcarstory.com/">할인표 전체 보기 <span aria-hidden="true">›</span></a>
+            <a class="s-btn ghost" href="#consultation-form">상담 신청</a>
           </div>
         </article>
       </div>
@@ -592,7 +603,12 @@ var CONFIG = {
   else load('videos.json', ['', '../'], 0).then(function (x) { showVideos(x.d.videos || x.d); }).catch(function () { showVideos([]); });
   load('data.json', ['', '../'], 0).then(function (x) {
     var d = x.d, base = x.base, month = d.updated ? +d.updated.split('-')[1] : null, home = CONFIG.links.home;
-    if (d.updated) { var u = d.updated.split('-'); $('#stamp').textContent = u[0].slice(2) + '.' + u[1] + '.' + u[2] + ' 업데이트'; }
+    if (d.updated) { var u = d.updated.split('-'); $('#stamp').textContent = u[0].slice(2) + '.' + u[1] + '.' + u[2] + ' 업데이트'; $('#intro-badge').textContent = '오늘의 할인표 · ' + (+u[1]) + '월 ' + (+u[2]) + '일 업데이트'; }
+    $('#brand-max').innerHTML = d.brands.map(function (b) {
+      var mx = 0; b.models.forEach(function (m) { var s = summary(b, m); if (s.d > mx) mx = s.d; });
+      return '<li><a href="' + esc(home + '#' + b.slug) + '"><span class="chip" aria-hidden="true">' + esc(b.chip || b.name[0]) + '</span><span class="bn">' + esc(b.name) + '</span>' +
+        '<span class="bm">' + (mx ? '최대<b>' + n(mx) + '만원 + α</b>' : '상담 문의') + '</span><span class="go" aria-hidden="true">›</span></a></li>';
+    }).join('');
     var html = '';
     d.brands.forEach(function (b) {
       var best = null, bi = -1;
