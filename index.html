@@ -167,6 +167,26 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .stamp .live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #22C55E; animation: live-ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
 @keyframes live-ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .stamp .live::after { animation: none; opacity: 0; } }
+/* 첫 카드(내 차 할인 보러가기) + 브랜드 카드 (사용자 2026-12-15) */
+.slide.go1 { background: linear-gradient(150deg, #2563EB 0%, #1D4ED8 45%, #0E1A33 100%); color: #fff; text-decoration: none; }
+.slide.go1::after { opacity: .5; }
+.go1 .g-t { position: relative; z-index: 1; margin: 26px 0 0; font-size: 32px; font-weight: 800; line-height: 1.25; letter-spacing: -0.04em; }
+.go1 .g-s { position: relative; z-index: 1; margin: 10px 0 0; color: #DCE6FF; font-size: 14.5px; line-height: 1.55; }
+.go1 .g-arrow { position: relative; z-index: 1; margin-top: auto; align-self: flex-end; width: 60px; height: 60px; border-radius: 50%; background: #fff; color: #1D4ED8; display: grid; place-items: center; font-size: 28px; font-weight: 800; transition: transform .2s; }
+.go1:hover .g-arrow { transform: translateX(4px); }
+.bs .bs-logo { position: relative; z-index: 1; height: 72px; margin: 28px 0 10px; display: flex; align-items: center; }
+.bs .bs-logo img { height: 60px; width: auto; max-width: 140px; object-fit: contain; filter: brightness(0) invert(1); }
+.bs .bs-logo img.own { filter: none; }
+.bs .bs-letter { font-size: 44px; font-weight: 800; }
+.bs .bs-name { position: relative; z-index: 1; margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
+.bs .bs-sub { position: relative; z-index: 1; margin: 4px 0 0; color: #AFC0E4; font-size: 14px; }
+.bs .bs-box { position: relative; z-index: 1; margin-top: auto; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); }
+.bs .bs-box span { display: block; color: #AFC0E4; font-size: 12.5px; }
+.bs .bs-box b { display: block; margin-top: 2px; color: #FF7A6B; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bs .bs-box b small { font-size: 17px; margin-left: 2px; }
+.bs .bs-btn { position: relative; z-index: 1; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 4px; height: 48px; border-radius: 12px; background: #fff; color: var(--ink); font-weight: 800; font-size: 15px; }
+.bs .bs-btn:hover { background: #F1F5FF; }
+@media (max-width: 767px) { .go1 .g-t { font-size: 30px; } .bs .bs-logo { height: 64px; margin-top: 22px; } .bs .bs-logo img { height: 54px; } }
 /* 슬라이드 넘김 버튼: 카드 줄 양옆 가운데에 (사용자 2026-12-15, PC·모바일 공통) */
 .track-wrap { position: relative; }
 .nav-btn { position: absolute; top: 50%; z-index: 5; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; border: 0; background: rgba(255,255,255,.96); color: var(--ink);
@@ -411,18 +431,12 @@ a:hover .thumb .play { transform: scale(1.08); }
       </div>
       <div class="track-wrap">
       <div class="track" id="track" tabindex="0" aria-label="이번 달 할인 차량">
-        <article class="slide intro">
+        <a class="slide go1 js-home" href="https://newcarstory.com/discount/">
           <span class="badge" id="intro-badge">오늘의 할인표</span>
-          <p class="s-title">이번 달 신차 할인표</p>
-          <p class="s-sub">브랜드별 최대 할인 · 평일 아침마다 업데이트</p>
-          <ul class="s-brands" id="brand-max">
-            <li class="sk"><span>BMW</span></li><li class="sk"><span>벤츠</span></li><li class="sk"><span>현대</span></li><li class="sk"><span>기아</span></li><li class="sk"><span>제네시스</span></li>
-          </ul>
-          <div class="s-btns">
-            <a class="s-btn solid js-home" href="https://newcarstory.com/discount/">내 차 할인 보러가기 <span aria-hidden="true">›</span></a>
-            <a class="s-btn ghost" href="#consultation-form">상담 신청</a>
-          </div>
-        </article>
+          <p class="g-t">내 차 할인<br>보러가기</p>
+          <p class="g-s">BMW · 벤츠 · 현대 · 기아 · 제네시스<br>이번 달 할인을 한눈에 확인하세요</p>
+          <span class="g-arrow" aria-hidden="true">›</span>
+        </a>
       </div>
         <button type="button" class="nav-btn prev" id="prev" aria-label="이전 슬라이드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="nav-btn next" id="next" aria-label="다음 슬라이드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
@@ -708,10 +722,15 @@ var CONFIG = {
   load('data.json', ['discount/', '', '../discount/', '../'], 0).then(function (x) {
     var d = x.d, base = x.base, month = d.updated ? +d.updated.split('-')[1] : null, home = CONFIG.links.home;
     if (d.updated) { var u = d.updated.split('-'); $('#stamp').innerHTML = '<i class="live" aria-hidden="true"></i>' + u[1] + '.' + u[2] + ' 실시간 업데이트 완료'; $('#intro-badge').textContent = '오늘의 할인표 · ' + (+u[1]) + '월 ' + (+u[2]) + '일 업데이트'; }
-    $('#brand-max').innerHTML = d.brands.map(function (b) {
+    /* 브랜드 카드 5장 (BMW·벤츠·현대·기아·제네시스): 첫 카드 다음에 하나씩, 옆으로 넘겨 본다 (사용자 2026-12-15) */
+    var bhtml = d.brands.map(function (b) {
       var mx = 0; b.models.forEach(function (m) { var s = summary(b, m); if (s.d > mx) mx = s.d; });
-      return '<li><a href="' + esc(home + '#' + b.slug) + '"><span class="chip' + (LOGO[b.slug] ? ' logo' : '') + '" aria-hidden="true">' + (LOGO[b.slug] ? '<img' + (LOGO[b.slug + '_dark'] ? ' class="own"' : '') + ' src="' + (LOGO[b.slug + '_dark'] || LOGO[b.slug]) + '" alt="">' : esc(b.chip || b.name[0])) + '</span><span class="bn">' + esc(b.name) + '</span>' +
-        '<span class="bm">' + (mx ? '최대<b>' + n(mx) + '만원 + α</b>' : '상담 문의') + '</span><span class="go" aria-hidden="true">›</span></a></li>';
+      var logo = LOGO[b.slug] ? '<img' + (LOGO[b.slug + '_dark'] ? ' class="own"' : '') + ' src="' + (LOGO[b.slug + '_dark'] || LOGO[b.slug]) + '" alt="">' : '<span class="bs-letter">' + esc(b.chip || b.name[0]) + '</span>';
+      return '<article class="slide bs" aria-label="' + esc(b.name) + ' 이번 달 할인">' +
+        '<span class="badge">' + (month ? month + '월 ' : '') + esc(b.name) + ' 할인</span>' +
+        '<div class="bs-logo">' + logo + '</div><p class="bs-name">' + esc(b.name) + '</p><p class="bs-sub">이번 달 최대 할인</p>' +
+        '<div class="bs-box"><span>최대 할인</span><b>' + (mx ? n(mx) + '<small>만원 + α</small>' : '<small>상담 문의</small>') + '</b></div>' +
+        '<a class="bs-btn" href="' + esc(home + '#' + b.slug) + '">' + esc(b.name) + ' 할인표 보기 <span aria-hidden="true">›</span></a></article>';
     }).join('');
     var html = '';
     /* 메인 차량 슬라이드는 사용자가 고른 4대만 (2026-12-15). 금액·사진은 할인표 자료 그대로. trim 이 있으면 그 트림 줄(예: 520i, 520i M Sport)만 본다 */
@@ -732,7 +751,7 @@ var CONFIG = {
         '<div class="s-benefit"><div><span>이번 달 할인</span><b>' + (best.d ? n(best.d) + '만원 + α' : '상담 문의') + '</b></div><div style="text-align:right"><span>' + esc(b.name) + ' 할인표 기준</span></div></div>' +
         '<div class="s-btns"><a class="s-btn ghost" href="' + esc(home + '#' + b.slug + '-' + bi) + '">할인표 보기</a><a class="s-btn solid" href="#consultation-form">이 차로 상담</a></div></article>';
     });
-    track.insertAdjacentHTML('beforeend', html); buildDots(); auto();
+    track.insertAdjacentHTML('beforeend', bhtml + html); buildDots(); auto();
   }).catch(function () {});
 })();
 </script>
