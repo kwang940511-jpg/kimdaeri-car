@@ -143,7 +143,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .hero-side { align-items: flex-start; }
 }
 .hero-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: 0 0 auto; }
-.stamp { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.stamp { display: inline-flex; align-items: center; gap: 7px; color: var(--sub); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* 초록 신호등 불빛 (사용자 2026-12-15): 가운데 불은 켜져 있고 바깥 고리가 천천히 퍼진다 */
+.stamp .live { position: relative; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 2px rgba(34,197,94,.18), 0 0 8px rgba(34,197,94,.75); }
+.stamp .live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #22C55E; animation: live-ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
+@keyframes live-ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .stamp .live::after { animation: none; opacity: 0; } }
 .arrows { display: none; gap: 6px; }
 @media (min-width: 768px) { .arrows { display: flex; } }
 .arrows button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); display: grid; place-items: center; transition: background-color .15s; }
@@ -664,7 +669,7 @@ var CONFIG = {
   else load('videos.json', ['', '../'], 0).then(function (x) { showVideos(x.d.videos || x.d); }).catch(function () { showVideos([]); });
   load('data.json', ['discount/', '', '../discount/', '../'], 0).then(function (x) {
     var d = x.d, base = x.base, month = d.updated ? +d.updated.split('-')[1] : null, home = CONFIG.links.home;
-    if (d.updated) { var u = d.updated.split('-'); $('#stamp').textContent = u[0].slice(2) + '.' + u[1] + '.' + u[2] + ' 업데이트'; $('#intro-badge').textContent = '오늘의 할인표 · ' + (+u[1]) + '월 ' + (+u[2]) + '일 업데이트'; }
+    if (d.updated) { var u = d.updated.split('-'); $('#stamp').innerHTML = '<i class="live" aria-hidden="true"></i>' + u[1] + '.' + u[2] + ' 실시간 업데이트 완료'; $('#intro-badge').textContent = '오늘의 할인표 · ' + (+u[1]) + '월 ' + (+u[2]) + '일 업데이트'; }
     $('#brand-max').innerHTML = d.brands.map(function (b) {
       var mx = 0; b.models.forEach(function (m) { var s = summary(b, m); if (s.d > mx) mx = s.d; });
       return '<li><a href="' + esc(home + '#' + b.slug) + '"><span class="chip" aria-hidden="true">' + esc(b.chip || b.name[0]) + '</span><span class="bn">' + esc(b.name) + '</span>' +
