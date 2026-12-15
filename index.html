@@ -89,6 +89,8 @@ img.ic { display: block; flex: 0 0 auto; object-fit: contain; aspect-ratio: 1; }
 .thumb img.play { position: absolute; inset: auto; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); transition: transform .2s; z-index: 2; }
 .vrow .thumb img.play { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
 a:hover .thumb img.play { transform: scale(1.1); }
+/* 채널 로고 (사용자가 준 유튜브 프로필 그림, 2026-12-15) */
+.ch-logo { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 2px 8px rgba(17,24,39,.18); }
 /* 유튜브 원래 재생 버튼 (빨간 둥근 사각형 + 흰 삼각형) */
 .thumb svg.yt { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; z-index: 2; filter: drop-shadow(0 4px 10px rgba(0,0,0,.3)); transition: transform .2s; }
 .thumb svg.yt .yt-bg { fill: #FF0000; }
@@ -423,7 +425,7 @@ a:hover .thumb .play { transform: scale(1.08); }
       </div>
       <div class="vgrid" id="vgrid"><div class="vempty">영상을 불러오는 중이에요</div></div>
       <div class="vfoot">
-        <div class="vinfo"><img class="ic" src="icons/channel.svg" alt="" width="44" height="44"><div><b id="ch-name"></b><span>신차 프로모션 · 옵션 정리 · 차량 관리 꿀팁</span></div></div>
+        <div class="vinfo"><img class="ch-logo" src="icons/channel-logo.webp" alt="김대리의 차 이야기 채널 로고" width="48" height="48"><div><b id="ch-name"></b><span>신차 프로모션 · 옵션 정리 · 차량 관리 꿀팁</span></div></div>
         <a class="vbtn" id="ch-link" href="#" target="_blank" rel="noopener">유튜브 채널 바로가기 <span aria-hidden="true">›</span></a>
       </div>
     </section>
