@@ -225,6 +225,20 @@ h3 { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; }
 .r-c .r-k { flex: 0 0 auto; color: var(--muted); }
 .r-c b { font-weight: 600; min-width: 0; }
 .r-opt { color: var(--muted); font-size: 13px; }
+/* 휴대폰: 트림 이름은 한 줄 전체를 쓰고, 가격·할인은 그 아래 한 줄에 나란히 (사용자 요청 2026-12-15 "모바일에서 난잡하게 보이는 것 수정") */
+@media (max-width: 640px) {
+  .trim summary { flex-wrap: wrap; align-items: flex-start; gap: 6px 10px; padding: 12px; }
+  .trim summary::before { margin-top: 1px; }
+  .t-name { flex: 1 1 calc(100% - 30px); font-size: 15px; }
+  .t-meta.pd, .r-right.pd { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; text-align: left; white-space: normal; }
+  .t-meta.pd { padding-left: 24px; }
+  .rows { padding: 0 12px 6px 36px; }
+  .row { flex-direction: column; gap: 6px; padding: 12px 0; }
+  .r-left { width: 100%; }
+  .r-c { font-size: 14px; }
+  .pd-price { font-size: 18px; }
+  .pd-after { flex-basis: 100%; }
+}
 
 .fine { margin: 22px 0 0; color: var(--muted); font-size: 12.5px; max-width: 62em; }
 
@@ -319,7 +333,7 @@ body { margin: 0; }
 /* 머리말: 흰 반투명 고정 줄 */
 .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; padding: 0; }
 .top .wrap { min-height: 64px; padding-top: 12px; padding-bottom: 12px; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--line); }
-.logo svg { width: 34px; height: 34px; border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 6px 14px rgba(37, 99, 235, .3); }
+.logo img.logo-mark { width: 34px; height: 34px; display: block; object-fit: contain; flex: 0 0 auto; }
 .logo-word { font-size: 20px; }
 .logo-word b { color: var(--brand); }
 .to-consult { border: 0; background: var(--brand); color: #fff; box-shadow: 0 6px 14px rgba(37, 99, 235, .25); }
@@ -362,20 +376,23 @@ body { margin: 0; }
 .acts a { background: #1F2937; color: #fff; }
 .acts a.book { background: var(--brand); color: #fff; box-shadow: 0 6px 14px rgba(37, 99, 235, .25); }
 .acts a.kakao { background: #FEE500; color: #191919; }
+/* 아래 상담 줄 → 메인과 같은 "10초 만에 무료 상담 예약하기" 바 (사용자 요청 2026-12-15: 전화 걸기·상담 예약·카카오톡·전화번호는 뺌) */
+.callbar .wrap { flex-wrap: nowrap; justify-content: flex-end; gap: 8px; }
+.cta-tel { flex: 0 0 auto; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--surface); }
+.cta-tel img { width: 28px; height: 28px; display: block; object-fit: contain; }
+.cta-main { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: var(--brand); color: #fff; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; box-shadow: 0 8px 20px rgba(37, 99, 235, .28); transition: transform .15s, filter .15s; }
+.cta-main:hover { filter: brightness(1.06); }
+.cta-main:active { transform: scale(.98); }
+@media (min-width: 768px) { .cta-main { flex: 0 0 360px; } }
+/* 휴대폰: 머리말을 한 줄로 (설명 문구는 숨김) */
+@media (max-width: 640px) { .top .mark-sub { display: none; } .top .wrap { min-height: 56px; padding-top: 10px; padding-bottom: 10px; } .logo-word { font-size: 18px; } }
 </style>
 
 <header class="top">
   <div class="wrap">
     <a class="logo" href="https://newcarstory.com/" aria-label="김대리의 차 이야기 첫 화면">
       <!-- 로고 (사이트 이름은 2026-12-14 에 "김대리의 차 이야기"로 바꿈. 그림은 그대로): 레이더 화면(동심원 + 훑는 부채꼴)에 할인을 뜻하는 붉은 점 하나 -->
-      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CC2FF"/><stop offset=".3" stop-color="#4F8BF7"/><stop offset=".52" stop-color="#1F55D6"/><stop offset=".68" stop-color="#3B7BF0"/><stop offset="1" stop-color="#1A43B0"/></linearGradient></defs>
-        <rect width="32" height="32" rx="9" style="fill:var(--brand)"/>
-        <circle cx="16" cy="16" r="10" style="fill:none;stroke:var(--brand-ink);stroke-width:1.6;opacity:.45"/>
-        <circle cx="16" cy="16" r="5.2" style="fill:none;stroke:var(--brand-ink);stroke-width:1.6;opacity:.7"/>
-        <path d="M16 16 L16 6 A10 10 0 0 1 24.66 11 Z" style="fill:var(--brand-ink);opacity:.92"/>
-        <circle cx="16" cy="16" r="1.7" style="fill:var(--brand-ink)"/>
-        <circle cx="21.6" cy="21.2" r="2.5" style="fill:var(--sale);stroke:var(--brand);stroke-width:1.1"/>
-      </svg>
+      <img class="logo-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDk2IDk2Ij48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9Im5jcy1zcGVlZG9tZXRlci0xIiBjeD0iMjclIiBjeT0iNyUiIHI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM5NEQ2RkYiLz48c3RvcCBvZmZzZXQ9IjI0JSIgc3RvcC1jb2xvcj0iIzVFQUFGRiIvPjxzdG9wIG9mZnNldD0iNTYlIiBzdG9wLWNvbG9yPSIjMzI3QkZGIi8+PHN0b3Agb2Zmc2V0PSI3OCUiIHN0b3AtY29sb3I9IiMyNTYzRUIiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxNjRCQ0YiLz48L3JhZGlhbEdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibmNzLXNwZWVkb21ldGVyLTIiIHgxPSIyMCUiIHkxPSIwJSIgeDI9IjcwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMTAlIiBzdG9wLWNvbG9yPSIjRkZGRkZGIi8+PHN0b3Agb2Zmc2V0PSI1OCUiIHN0b3AtY29sb3I9IiNGN0ZBRkYiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNEQ0VBRkYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSI1IiB5PSI4IiB3aWR0aD0iODYiIGhlaWdodD0iODMiIHJ4PSIyNyIgZmlsbD0iIzE0M0ZCOCIvPjxyZWN0IHg9IjUiIHk9IjUiIHdpZHRoPSI4NiIgaGVpZ2h0PSI4MyIgcng9IjI3IiBmaWxsPSJ1cmwoI25jcy1zcGVlZG9tZXRlci0xKSIvPjxwYXRoIGQ9Ik0yNSA2NUEyOSAyOSAwIDEgMSA3MSA2NSIgc3Ryb2tlPSIjRjZGQkZGIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMC45NCIvPjxwYXRoIGQ9Ik00MiA0NUw2NSAyOVE2OSAyNiA2NyAzMkw1NSA1N1oiIGZpbGw9IiNGRkNDMzciLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjUxIiByPSI5IiBmaWxsPSJ1cmwoI25jcy1zcGVlZG9tZXRlci0yKSIvPjwvc3ZnPgo=" alt="" width="34" height="34">
       <span class="logo-word" aria-hidden="true">김대리의 <b>차 이야기</b></span>
     </a>
     <span class="mark-sub">매일 업데이트하는 신차 할인 정보</span>
@@ -412,18 +429,9 @@ body { margin: 0; }
 
 <div class="callbar">
   <div class="wrap">
-    <div class="who">
-      <span>김대리의 차 이야기 상담 문의</span>
-      <strong id="tel">010-5187-9400</strong>
-    </div>
-    <div class="acts">
-      <button type="button" id="copy">번호 복사</button>
-      <a href="tel:01051879400">전화 걸기</a>
-      <!-- 상담 예약: 사용자가 준 네이버 예약 주소 (2026-12-14) -->
-      <a class="book" href="https://naver.me/GFssQSyo" target="_blank" rel="noopener">상담 예약</a>
-      <!-- 카카오톡 문의: 사용자가 준 본인 오픈채팅 주소 (2026-12-14). 카카오 로고는 쓰지 않고 말풍선 그림만 -->
-      <a class="kakao" href="https://open.kakao.com/o/sTOyVqUg" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 3C5.6 3 2 5.8 2 9.3c0 2.2 1.4 4.1 3.6 5.2l-.7 2.9c-.1.3.3.6.6.4l3.400-2.300c.4 0 .7.100 1.100.100 4.4 0 8-2.800 8-6.300S14.4 3 10 3z" fill="currentColor"/></svg>카카오톡 문의</a>
-    </div>
+    <button type="button" id="copy" hidden>번호 복사</button><strong id="tel" hidden>010-5187-9400</strong>
+    <a class="cta-tel" href="tel:01051879400" aria-label="전화 상담"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDk2IDk2Ij48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9Im5jcy1waG9uZS0xIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMyNTU4QkYiIHN0b3Atb3BhY2l0eT0iLjE4Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMjU1OEJGIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0ibmNzLXBob25lLTIiIGN4PSIyNyUiIGN5PSI3JSIgcj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzk0RDZGRiIvPjxzdG9wIG9mZnNldD0iMjQlIiBzdG9wLWNvbG9yPSIjNUVBQUZGIi8+PHN0b3Agb2Zmc2V0PSI1NiUiIHN0b3AtY29sb3I9IiMzMjdCRkYiLz48c3RvcCBvZmZzZXQ9Ijc4JSIgc3RvcC1jb2xvcj0iIzI1NjNFQiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzE2NEJDRiIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJuY3MtcGhvbmUtMyIgeDE9IjM1JSIgeTE9IjAlIiB4Mj0iNTMlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIuNiIvPjxzdG9wIG9mZnNldD0iNjAlIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibmNzLXBob25lLTQiIHgxPSIyMCUiIHkxPSIwJSIgeDI9IjcwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM4Q0Q0RkYiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzOTdFRkYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZWxsaXBzZSBjeD0iNTMiIGN5PSI4NyIgcng9IjMzIiByeT0iNSIgZmlsbD0idXJsKCNuY3MtcGhvbmUtMSkiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDIuOCkiPjxwYXRoIGQ9Ik0xMyAxNVExOSA5IDI2IDExUTMwIDEyIDMyIDE3TDM4IDMwUTQwIDM1IDM1IDM5TDMwIDQzUTM2IDU3IDUyIDY0TDU3IDU4UTYxIDU0IDY2IDU2TDc5IDYyUTg2IDY1IDgzIDczQzgxIDgwIDc1IDg1IDY3IDg1QzQ1IDg1IDkgNTEgOSAyNlE5IDE5IDEzIDE1WiIgZmlsbD0iIzE3NDhDNCIvPjwvZz48cGF0aCBkPSJNMTMgMTVRMTkgOSAyNiAxMVEzMCAxMiAzMiAxN0wzOCAzMFE0MCAzNSAzNSAzOUwzMCA0M1EzNiA1NyA1MiA2NEw1NyA1OFE2MSA1NCA2NiA1Nkw3OSA2MlE4NiA2NSA4MyA3M0M4MSA4MCA3NSA4NSA2NyA4NUM0NSA4NSA5IDUxIDkgMjZROSAxOSAxMyAxNVoiIGZpbGw9InVybCgjbmNzLXBob25lLTIpIi8+PHBhdGggZD0iTTE0IDI4UTEzIDE3IDIzIDE1IiBzdHJva2U9InVybCgjbmNzLXBob25lLTMpIiBzdHJva2Utd2lkdGg9IjMuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIiBvcGFjaXR5PSIwLjg2Ii8+PHBhdGggZD0iTTUzIDI4QzYxIDI5IDY3IDM1IDY4IDQzTTU0IDEyQzcxIDE0IDgyIDI1IDg0IDQyIiBzdHJva2U9InVybCgjbmNzLXBob25lLTQpIiBzdHJva2Utd2lkdGg9IjcuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIi8+PC9zdmc+Cg==" alt="" width="28" height="28"></a>
+    <a class="cta-main" href="https://newcarstory.com/#consultation-form">10초 만에 무료 상담 예약하기</a>
   </div>
 </div>
 
