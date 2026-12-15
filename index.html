@@ -174,8 +174,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .go1 .g-s { position: relative; z-index: 1; margin: 10px 0 0; color: #DCE6FF; font-size: 14.5px; line-height: 1.55; }
 .go1 .g-arrow { position: relative; z-index: 1; margin-top: auto; align-self: flex-end; width: 60px; height: 60px; border-radius: 50%; background: #fff; color: #1D4ED8; display: grid; place-items: center; font-size: 28px; font-weight: 800; transition: transform .2s; }
 .go1:hover .g-arrow { transform: translateX(4px); }
-.bs .bs-logo { position: relative; z-index: 1; height: 72px; margin: 28px 0 10px; display: flex; align-items: center; }
-.bs .bs-logo img { height: 60px; width: auto; max-width: 140px; object-fit: contain; filter: brightness(0) invert(1); }
+.bs { overflow: hidden; }
+/* 큰 로고 + 옆에 대표 차종 한 대 */
+.bs .bs-top { position: relative; z-index: 2; display: flex; align-items: center; gap: 4px; margin: 26px 0 6px; min-height: 150px; }
+.bs .bs-logo { position: relative; z-index: 1; flex: 0 0 auto; display: flex; align-items: center; }
+.bs .bs-logo img { height: 76px; width: auto; max-width: 100px; object-fit: contain; filter: brightness(0) invert(1); }
+.bs .bs-car { position: relative; flex: 1 1 auto; min-width: 0; height: 160px; margin-left: 10px; margin-right: -8px; }
+.bs .bs-car img { position: absolute; left: -2%; top: 50%; width: 112%; max-width: none; height: auto; transform: translateY(-50%); filter: drop-shadow(0 12px 14px rgba(0,0,0,.55)); }
+.bs .bs-car::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 22px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.5), rgba(0,0,0,0)); z-index: -1; }
 .bs .bs-logo img.own { filter: none; }
 .bs .bs-letter { font-size: 44px; font-weight: 800; }
 .bs .bs-name { position: relative; z-index: 1; margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
@@ -186,7 +192,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bs .bs-box b small { font-size: 17px; margin-left: 2px; }
 .bs .bs-btn { position: relative; z-index: 1; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 4px; height: 48px; border-radius: 12px; background: #fff; color: var(--ink); font-weight: 800; font-size: 15px; }
 .bs .bs-btn:hover { background: #F1F5FF; }
-@media (max-width: 767px) { .go1 .g-t { font-size: 30px; } .bs .bs-logo { height: 64px; margin-top: 22px; } .bs .bs-logo img { height: 54px; } }
+@media (max-width: 767px) { .go1 .g-t { font-size: 30px; } .bs .bs-logo img { height: 64px; max-width: 86px; } .bs .bs-car { height: 146px; margin-right: 0; } .bs .bs-car img { width: 104%; left: 0; } }
 /* 슬라이드 넘김 버튼: 카드 줄 양옆 가운데에 (사용자 2026-12-15, PC·모바일 공통) */
 .track-wrap { position: relative; }
 .nav-btn { position: absolute; top: 50%; z-index: 5; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; border: 0; background: rgba(255,255,255,.96); color: var(--ink);
@@ -723,12 +729,17 @@ var CONFIG = {
     var d = x.d, base = x.base, month = d.updated ? +d.updated.split('-')[1] : null, home = CONFIG.links.home;
     if (d.updated) { var u = d.updated.split('-'); $('#stamp').innerHTML = '<i class="live" aria-hidden="true"></i>' + u[1] + '.' + u[2] + ' 실시간 업데이트 완료'; $('#intro-badge').textContent = '오늘의 할인표 · ' + (+u[1]) + '월 ' + (+u[2]) + '일 업데이트'; }
     /* 브랜드 카드 5장 (BMW·벤츠·현대·기아·제네시스): 첫 카드 다음에 하나씩, 옆으로 넘겨 본다 (사용자 2026-12-15) */
+    var REP = { bmw: '5시리즈', benz: 'E-클래스', hyundai: '그랜저', kia: '카니발', genesis: 'G80' };   // 브랜드 대표 차종
     var bhtml = d.brands.map(function (b) {
       var mx = 0; b.models.forEach(function (m) { var s = summary(b, m); if (s.d > mx) mx = s.d; });
+      /* 로고 옆 대표 차종 한 대 (사용자 2026-12-15 시안 v4로 확정). 사진이 없으면 사진이 있는 첫 차종 */
+      var rep = null; b.models.forEach(function (m) { if (m.name === REP[b.slug] && m.img) rep = m; });
+      if (!rep) b.models.forEach(function (m) { if (!rep && m.img) rep = m; });
+      var carImg = rep ? '<span class="bs-car"><img src="' + esc(base + rep.img.src) + '" alt="' + esc(rep.name) + '" loading="lazy"></span>' : '';
       var logo = LOGO[b.slug] ? '<img' + (LOGO[b.slug + '_dark'] ? ' class="own"' : '') + ' src="' + (LOGO[b.slug + '_dark'] || LOGO[b.slug]) + '" alt="">' : '<span class="bs-letter">' + esc(b.chip || b.name[0]) + '</span>';
       return '<article class="slide bs" aria-label="' + esc(b.name) + ' 이번 달 할인">' +
         '<span class="badge">' + (month ? month + '월 ' : '') + esc(b.name) + ' 할인</span>' +
-        '<div class="bs-logo">' + logo + '</div><p class="bs-name">' + esc(b.name) + '</p><p class="bs-sub">이번 달 최대 할인</p>' +
+        '<div class="bs-top"><div class="bs-logo">' + logo + '</div>' + carImg + '</div><p class="bs-name">' + esc(b.name) + '</p><p class="bs-sub">이번 달 최대 할인</p>' +
         '<div class="bs-box"><span>최대 할인</span><b>' + (mx ? n(mx) + '<small>만원 + α</small>' : '<small>상담 문의</small>') + '</b></div>' +
         '<a class="bs-btn" href="' + esc(home + '#' + b.slug) + '">' + esc(b.name) + ' 할인표 보기 <span aria-hidden="true">›</span></a></article>';
     }).join('');
