@@ -642,7 +642,6 @@ body { margin: 0; }
       (b.kind === 'stock' ? '<p class="stock-badge hero-stock"><span class="dot"></span>재고 보유 · 즉시출고 가능</p>' : '') +
       (stockOf(b, m) && stockOf(b, m).text && !stockOf(b, m).now ? '<p class="stock-badge hero-stock"><span class="dot"></span>' + esc(stockOf(b, m).text) + ' · 대수는 상담으로 확인</p>' : '') +
       (stockFile(b) && stockFile(b).noneText && !stockOf(b, m) ? '<p class="stock-badge ask hero-stock"><span class="dot"></span>' + esc(stockFile(b).noneText) + '</p>' : '') +
-      '<a class="cta hero-cta" href="tel:01051879400">' + esc(m.name) + ' 상담 문의하기 <span aria-hidden="true">›</span></a>' +
       '<p class="hero-ways">현금 · 할부 · 렌트 · 리스 상담 · 010-5187-9400</p></div></section>';
     if (points) {
       html += '<section class="panel"><div class="panel-head"><h3>할인 추이</h3><span class="panel-sub">최근 6개월 · 그 달의 최대 할인' + ((m.histNote || b.histNote) && points > 1 ? ' · ' + esc(m.histNote || b.histNote) : '') + '</span></div><div id="chart"></div>' +
