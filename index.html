@@ -584,12 +584,7 @@ var CONFIG = {
     home: 'https://newcarstory.com/discount/'    // 할인표
   },
   /* 메인 차량 슬라이드 (사용자 지정 2026-12-15). brand·model 은 할인표의 이름 그대로 */
-  cars: [
-    { title: 'BMW 520i', brand: 'bmw', model: '5시리즈', trim: '520i' },
-    { title: 'BMW X6', brand: 'bmw', model: 'X6' },
-    { title: '제네시스 G80', brand: 'genesis', model: 'G80' },
-    { title: '제네시스 GV70', brand: 'genesis', model: 'GV70' }
-  ],
+  cars: [],   // 차량 카드는 뺐다 (사용자 2026-12-15: 520i 부터 뒤는 다 없애줘). 다시 넣으려면 { title, brand, model, trim } 을 적는다
   /* 유튜브 채널 — 영상 목록은 평일 아침 자동 업데이트가 채널 화면을 읽어 videos.json 으로 올립니다. 새 영상이 올라오면 다음 날 아침 맨 앞에 나옵니다. */
   channel: { name: '김대리의 차 이야기', id: 'UChN4F-BLxGV06MZ2b-B8Izw', url: 'https://www.youtube.com/channel/UChN4F-BLxGV06MZ2b-B8Izw' },
   /* 자동 목록 대신 직접 고정할 영상 (선택). 예: { title: 'BMW 520i 출고 리뷰', url: 'https://youtu.be/영상ID' } */
