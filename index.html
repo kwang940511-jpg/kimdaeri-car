@@ -134,7 +134,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @keyframes m-line { 0% { transform: scaleX(0); } 25%, 80% { transform: scaleX(1); transform-origin: left center; } 81% { transform-origin: right center; } 100% { transform: scaleX(0); transform-origin: right center; } }
 @keyframes m-q { 0%, 70%, 100% { transform: none; } 78% { transform: rotate(-8deg) scale(1.08); } 86% { transform: rotate(3deg); } }
 @media (prefers-reduced-motion: reduce) { .motto .m-line > span, .motto .hl, .motto .hl-wrap::after, .motto .m-q { animation: none; } }
-@media (max-width: 767px) { .motto { font-size: clamp(19px, 5.4vw, 23px); } .hero-head { align-items: flex-start; } .hero-side { padding-top: 6px; } }
+/* 휴대폰: 날짜를 슬로건 아래로 내려 슬로건이 화면 폭을 다 쓰게 한다 (사용자 2026-12-15 "너무 꽉 차 보인다, 더 넓게") */
+@media (max-width: 767px) {
+  .hero-head { flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 20px; }
+  .motto { font-size: clamp(18px, 4.9vw, 21px); line-height: 1.6; letter-spacing: -0.03em; }
+  .motto .m-q { font-size: 1.4em; height: .55em; margin-bottom: .2em; }
+  .motto .m-line + .m-line { margin-top: 2px; }
+  .hero-side { align-items: flex-start; }
+}
 .hero-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: 0 0 auto; }
 .stamp { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .arrows { display: none; gap: 6px; }
