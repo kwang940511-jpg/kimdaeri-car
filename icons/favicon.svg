@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+ <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EA0FF"/><stop offset="1" stop-color="#0B2A8C"/></linearGradient></defs>
+ <!-- 정면 심볼 (단순 굵게) -->
+ <path d="M96 400 L96 432 Q96 448 112 448 L152 448 Q168 448 168 432 L168 400 Z M344 400 L344 432 Q344 448 360 448 L400 448 Q416 448 416 432 L416 400 Z" fill="#0A1B4D"/>
+ <path d="M132 214 L162 132 Q172 104 202 104 L310 104 Q340 104 350 132 L380 214 Q448 226 448 290 L448 380 Q448 408 420 408 L92 408 Q64 408 64 380 L64 290 Q64 226 132 214 Z" fill="url(#b)"/>
+ <path d="M170 210 L192 144 Q198 128 216 128 L296 128 Q314 128 320 144 L342 210 Z" fill="#fff" opacity=".92"/>
+ <circle cx="134" cy="304" r="30" fill="#fff"/><circle cx="378" cy="304" r="30" fill="#fff"/>
+ <rect x="200" y="330" width="112" height="30" rx="15" fill="#fff" opacity=".9"/>
+</svg>
