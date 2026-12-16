@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://newcarstory.com/sitemap.xml
+
+#DaumWebMasterTool:a04fcfb48d10cabc7cd3224439d64d8658904f350666a7441a77302bb3e1051a:q1NETlRFWibVKaVco+1Bow==
