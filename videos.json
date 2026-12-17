@@ -1,7 +1,12 @@
 {
  "channel": "김대리의 차 이야기",
- "asof": "2026-12-16 09:40",
+ "asof": "2026-12-17 09:47",
  "videos": [
+  {
+   "id": "N97RZhubOrg",
+   "title": "테슬라 FSD 한국 언제? 지금 모델Y 사면 쓸 수 있을까",
+   "short": false
+  },
   {
    "id": "KQDST4ycnik",
    "title": "벤츠가 BMW에 2,328대 뒤졌다? 11월 수입차 판매순위",
@@ -55,11 +60,6 @@
   {
    "id": "tlnLyQuBAnk",
    "title": "벤츠 GLC 300 일렉트릭 전기차, 지금 계약하면 언제 받을까?",
-   "short": false
-  },
-  {
-   "id": "F_xO379ttfk",
-   "title": "제네시스 GV90 트림·옵션 총정리 | 추천 조합 완벽 정리!",
    "short": false
   }
  ]
