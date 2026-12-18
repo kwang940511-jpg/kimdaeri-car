@@ -1,20 +1,25 @@
 {
  "channel": "김대리의 차 이야기",
- "asof": "2026-12-17 09:47",
+ "asof": "2026-12-18 09:26",
  "videos": [
   {
+   "id": "98IK3qW3uVY",
+   "title": "G80 하이브리드 연비 14.1, 1년 기름값 67만 원 차이",
+   "short": false
+  },
+  {
    "id": "N97RZhubOrg",
-   "title": "테슬라 FSD 한국 언제? 지금 모델Y 사면 쓸 수 있을까",
+   "title": "테슬라 FSD 유럽 27개국 승인, 한국은 5쪽 내고 막혔다?",
    "short": false
   },
   {
    "id": "KQDST4ycnik",
-   "title": "벤츠가 BMW에 2,328대 뒤졌다? 11월 수입차 판매순위",
+   "title": "11월 수입차 판매순위 1위, 아반떼도 제쳤다",
    "short": false
   },
   {
    "id": "mcJ1NEUVqX4",
-   "title": "드디어 현대차 12월 폭탄 할인 | 쏘나타·팰리세이드 200만 원, 차종별 추천 트림까지",
+   "title": "지금 현대차 사도 될까? 12월 할인에 +α 받는 법 | 아반떼부터 G80까지",
    "short": false
   },
   {
@@ -55,11 +60,6 @@
   {
    "id": "_Ui8vZdV-Rc",
    "title": "진출 1년 만에 수입차 4위? BYD 전기차는 왜 잘 팔릴까?",
-   "short": false
-  },
-  {
-   "id": "tlnLyQuBAnk",
-   "title": "벤츠 GLC 300 일렉트릭 전기차, 지금 계약하면 언제 받을까?",
    "short": false
   }
  ]
