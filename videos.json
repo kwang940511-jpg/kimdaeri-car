@@ -1,25 +1,35 @@
 {
  "channel": "김대리의 차 이야기",
- "asof": "2026-12-18 09:26",
+ "asof": "2026-12-19 16:30",
  "videos": [
   {
+   "id": "Jhan21xt8gQ",
+   "title": "신형 그랜저, 한 달 1만 대 팔리다 지금은 4,392대입니다",
+   "short": false
+  },
+  {
+   "id": "BnUynQUCRSU",
+   "title": "현대차 9만 6천 대 덜 팔렸다, 지금 현대차 사도 괜찮을까?",
+   "short": false
+  },
+  {
    "id": "98IK3qW3uVY",
-   "title": "G80 하이브리드 연비 14.1, 1년 기름값 67만 원 차이",
+   "title": "G80 하이브리드 가격 6,880만, 렉서스 ES보다 410만 원 싸다",
    "short": false
   },
   {
    "id": "N97RZhubOrg",
-   "title": "테슬라 FSD 유럽 27개국 승인, 한국은 5쪽 내고 막혔다?",
+   "title": "테슬라 FSD 한국 언제? 지금 모델Y 사면 쓸 수 있을까",
    "short": false
   },
   {
    "id": "KQDST4ycnik",
-   "title": "11월 수입차 판매순위 1위, 아반떼도 제쳤다",
+   "title": "벤츠가 BMW에 2,328대 뒤졌다? 11월 수입차 판매순위",
    "short": false
   },
   {
    "id": "mcJ1NEUVqX4",
-   "title": "지금 현대차 사도 될까? 12월 할인에 +α 받는 법 | 아반떼부터 G80까지",
+   "title": "드디어 현대차 12월 폭탄 할인 | 쏘나타·팰리세이드 200만 원, 차종별 추천 트림까지",
    "short": false
   },
   {
@@ -50,16 +60,6 @@
   {
    "id": "TP94HBhfico",
    "title": "이번달엔 이 차종만 기억하세요! BMW 12월 프로모션! 최대 혜택입니다",
-   "short": false
-  },
-  {
-   "id": "XflL-4KeJgg",
-   "title": "혼다 12월 31일 철수, 다음은 어디? | 사라졌거나 위태로운 브랜드 TOP 6",
-   "short": false
-  },
-  {
-   "id": "_Ui8vZdV-Rc",
-   "title": "진출 1년 만에 수입차 4위? BYD 전기차는 왜 잘 팔릴까?",
    "short": false
   }
  ]
