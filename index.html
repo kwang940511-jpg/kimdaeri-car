@@ -781,7 +781,7 @@ var CONFIG = {
       var logo = LOGO[b.slug] ? '<img' + (LOGO[b.slug + '_dark'] ? ' class="own"' : '') + ' src="' + (LOGO[b.slug + '_dark'] || LOGO[b.slug]) + '" alt="">' : '<span class="bs-letter">' + esc(b.chip || b.name[0]) + '</span>';
       return '<article class="slide bs" aria-label="' + esc(b.name) + ' 이번 달 할인">' +
         '<span class="badge">' + (month ? month + '월 ' : '') + esc(b.name) + ' 할인</span>' +
-        '<div class="bs-top"><div class="bs-logo">' + logo + '</div>' + carImg + '</div><p class="bs-name">' + esc(b.name) + '</p><p class="bs-sub">이번 달 최대 할인</p>' +
+        '<div class="bs-top"><div class="bs-logo">' + logo + '</div>' + carImg + '</div><p class="bs-name">' + esc(b.name) + '</p>' +   /* '이번 달 최대 할인' 줄은 뺌 (사용자 2026-12-21) */
         '<div class="bs-box"><span>최대 할인</span><b>' + (mx ? n(mx) + '<small>만원 + α</small>' : '<small>상담 문의</small>') + '</b></div>' +
         '<a class="bs-btn" href="' + esc(home + '#' + b.slug) + '">' + esc(b.name) + ' 할인표 보기 <span aria-hidden="true">›</span></a></article>';
     }).join('');
