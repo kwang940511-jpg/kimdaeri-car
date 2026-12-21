@@ -195,6 +195,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* 첫 카드(내 차 할인 보러가기) + 브랜드 카드 (사용자 2026-12-15) */
 /* 첫 카드 (사용자 2026-12-21 시안 B-2 확정): 브랜드 카드와 같은 남색 + 대표 차 3대 + "12.21 업데이트 완료" 초록 박스 + 흰 버튼 */
 .slide.go1 { background: radial-gradient(120% 70% at 80% 0%, #1E3A8A 0%, #0E1A33 55%, #0B1428 100%); color: #fff; text-decoration: none; }
+.go1 .g-t .red { color: #FF7A6B; }   /* "할인"만 빨간색 (사용자 2026-12-21) */
 .go1 .g-cars { position: relative; z-index: 1; display: block; height: 150px; margin: 14px -10px 0; }
 .go1 .g-cars img { position: absolute; width: 62%; height: auto; filter: drop-shadow(0 10px 12px rgba(0,0,0,.55)); }
 .go1 .g-cars .c1 { left: 0; top: 6px; opacity: .85; } .go1 .g-cars .c2 { right: 0; top: 0; opacity: .9; } .go1 .g-cars .c3 { left: 19%; top: 40px; width: 68%; }
@@ -474,7 +475,7 @@ a:hover .thumb .play { transform: scale(1.08); }
         <a class="slide go1 js-home" href="https://newcarstory.com/discount/">
           <span class="badge" id="intro-badge">오늘의 할인표</span>
           <span class="g-cars" id="go1-cars" aria-hidden="true"></span>
-          <p class="g-t">내 차 할인 보러가기</p>
+          <p class="g-t">내 차 <span class="red">할인</span> 보러가기</p>
           <span class="g-up"><b><i aria-hidden="true"></i><span id="go1-date"><em>매일 아침</em> 업데이트</span></b><small id="go1-sub">BMW · 벤츠 · 아우디 · 현대 · 기아 · 제네시스 할인을 매일 아침 새로 반영해요</small></span>
           <span class="g-btn">전체 할인표 보기 ›</span>
         </a>
