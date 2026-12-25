@@ -1,10 +1,15 @@
 {
  "channel": "김대리의 차 이야기",
- "asof": "2026-12-24 18:52",
+ "asof": "2026-12-25 18:52",
  "videos": [
   {
+   "id": "U4ZB3Gig_TY",
+   "title": "렉서스 신형 ES350h 풀체인지, 커다란 그릴이 사라졌다? 색상 7가지까지",
+   "short": false
+  },
+  {
    "id": "a6T9dmZvuzk",
-   "title": "렉스턴 PHEV 4,390만 원, 싼타페 하이브리드 대신 사도 될까?",
+   "title": "렉스턴 PHEV 가격, 싼타페보다 76만 원 비싼데 1년이면 뒤집힌다?",
    "short": false
   },
   {
@@ -55,11 +60,6 @@
   {
    "id": "mcJ1NEUVqX4",
    "title": "현대·제네시스 12월 할인 총정리 | 7개 차종 장단점 + 옵션 추천 한 번에",
-   "short": false
-  },
-  {
-   "id": "xfkb4F0qd_w",
-   "title": "테슬라 모델Y 왜 이렇게 팔릴까? 가격·FSD v15·보조금까지 정리",
    "short": false
   }
  ]
