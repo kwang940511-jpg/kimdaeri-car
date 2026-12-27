@@ -1,7 +1,12 @@
 {
  "channel": "김대리의 차 이야기",
- "asof": "2026-12-26 18:52",
+ "asof": "2026-12-27 18:52",
  "videos": [
+  {
+   "id": "gpq4WndF474",
+   "title": "중국차 6년 보증이라더니 화면은 3년? BYD 사기 전에 꼭 볼 것",
+   "short": false
+  },
   {
    "id": "C9pru3VDWjQ",
    "title": "벤츠 E클래스 첫 수입차로 괜찮을까? 50대가 사고 후회하는 5가지",
@@ -55,11 +60,6 @@
   {
    "id": "N97RZhubOrg",
    "title": "테슬라 FSD 유럽 승인, 한국 테슬라 4대 중 3대는 왜 못 쓸까?",
-   "short": false
-  },
-  {
-   "id": "KQDST4ycnik",
-   "title": "11월 수입차 판매순위 1위, 아반떼도 제쳤다",
    "short": false
   }
  ]
