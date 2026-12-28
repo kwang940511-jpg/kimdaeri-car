@@ -106,7 +106,7 @@ img.ic { display: block; flex: 0 0 auto; object-fit: contain; aspect-ratio: 1; }
 .q img.ic { width: 56px; height: 56px; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
 @media (min-width: 768px) { .q img.ic { width: 68px; height: 68px; } }
 .q:hover img.ic { transform: translateY(-3px) rotate(-4deg); }
-.cmp h3 img.ic { width: 36px; height: 36px; }
+.cmp h3 img.ic { width: 52px; height: 52px; }
 .way img.ic { width: 48px; height: 48px; transition: transform .25s; }
 .way:hover img.ic { transform: translateY(-2px) rotate(-4deg); }
 .vinfo img.ic { width: 44px; height: 44px; }
@@ -200,14 +200,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .go1 .g-cars img { position: absolute; width: 62%; height: auto; filter: drop-shadow(0 10px 12px rgba(0,0,0,.55)); }
 .go1 .g-cars .c1 { left: 0; top: 6px; opacity: .85; } .go1 .g-cars .c2 { right: 0; top: 0; opacity: .9; } .go1 .g-cars .c3 { left: 19%; top: 40px; width: 68%; }
 .go1 .g-t { position: relative; z-index: 1; margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
-.go1 .g-up { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; min-height: 100px; margin-top: auto; padding: 16px 18px; border-radius: 14px; background: linear-gradient(135deg, rgba(34,197,94,.16), rgba(255,255,255,.05)); border: 1px solid rgba(74,222,128,.35); }
+.go1 .g-up { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; min-height: 100px; margin-top: auto; padding: 16px 18px; border-radius: 14px; background: #fff; border: 1px solid #fff; color: #111827; box-shadow: 0 6px 18px rgba(0,0,0,.25); }   /* 2026-12-28 시인성: 흰 박스 (사용자 "색상변경 · 시인성 더 좋게") */
 .go1 .g-up b { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .go1 .g-up b i { position: relative; flex: 0 0 auto; width: 11px; height: 11px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 3px rgba(34,197,94,.2), 0 0 10px rgba(34,197,94,.8); }
 .go1 .g-up b i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #22C55E; animation: live-ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
-.go1 .g-up em { font-style: normal; color: #4ADE80; }
-.go1 .g-up small { display: block; margin-top: 4px; color: #AFC0E4; font-size: 12px; line-height: 1.5; }
-.go1 .g-btn { position: relative; z-index: 1; margin-top: 12px; display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 12px; background: #fff; color: #1D4ED8; font-weight: 800; font-size: 15px; }
-.go1:hover .g-btn { background: #F1F5FF; }
+.go1 .g-up em { font-style: normal; color: #059669; }
+.go1 .g-up small { display: block; margin-top: 4px; color: #475467; font-size: 12.5px; font-weight: 600; line-height: 1.5; }
+.go1 .g-btn { position: relative; z-index: 1; margin-top: 12px; display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 12px; background: #2563EB; color: #fff; font-weight: 800; font-size: 15px; box-shadow: 0 6px 16px rgba(37,99,235,.45); }
+.go1:hover .g-btn { background: #1D4ED8; }
 @media (prefers-reduced-motion: reduce) { .go1 .g-up b i::after { animation: none; opacity: 0; } }
 .bs { overflow: hidden; }
 /* 큰 로고 + 옆에 대표 차종 한 대 */
@@ -220,13 +220,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bs .bs-logo img.own { filter: none; }
 .bs .bs-letter { font-size: 44px; font-weight: 800; }
 .bs .bs-name { position: relative; z-index: 1; margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
-.bs .bs-sub { position: relative; z-index: 1; margin: 4px 0 0; color: #AFC0E4; font-size: 14px; }
-.bs .bs-box { position: relative; z-index: 1; margin-top: auto; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); }
-.bs .bs-box span { display: block; color: #AFC0E4; font-size: 12.5px; }
-.bs .bs-box b { display: block; margin-top: 2px; color: #FF7A6B; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bs .bs-sub { position: relative; z-index: 1; margin: 4px 0 0; color: #C9D6F2; font-size: 14px; }
+.bs .bs-box { position: relative; z-index: 1; margin-top: auto; padding: 14px 16px; border-radius: 14px; background: #fff; border: 1px solid #fff; box-shadow: 0 6px 18px rgba(0,0,0,.25); }   /* 2026-12-28 시인성: 흰 박스 + 진한 빨강 금액 */
+.bs .bs-box span { display: block; color: #475467; font-size: 12.5px; font-weight: 700; }
+.bs .bs-box b { display: block; margin-top: 2px; color: #E11D2E; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .bs .bs-box b small { font-size: 17px; margin-left: 2px; }
-.bs .bs-btn { position: relative; z-index: 1; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 4px; height: 48px; border-radius: 12px; background: #fff; color: var(--ink); font-weight: 800; font-size: 15px; }
-.bs .bs-btn:hover { background: #F1F5FF; }
+.bs .bs-btn { position: relative; z-index: 1; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 4px; height: 48px; border-radius: 12px; background: #2563EB; color: #fff; font-weight: 800; font-size: 15px; box-shadow: 0 6px 16px rgba(37,99,235,.45); }
+.bs .bs-btn:hover { background: #1D4ED8; }
 @media (max-width: 767px) { .go1 .g-cars { height: 150px; } .go1 .g-up b { font-size: 22px; } .bs .bs-logo img { height: 64px; max-width: 86px; } .bs .bs-car { height: 146px; margin-right: 0; } .bs .bs-car img { width: 104%; left: 0; } }
 /* 슬라이드 넘김 버튼: 카드 줄 양옆 가운데에 (사용자 2026-12-15, PC·모바일 공통) */
 .track-wrap { position: relative; }
@@ -245,8 +245,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (min-width: 768px) { .slide { flex-basis: calc((100% - 12px) / 2); } }
 @media (min-width: 1100px) { .slide { flex-basis: calc((100% - 24px) / 3); padding: 24px 24px 20px; } }
 .slide::after { content: ""; position: absolute; right: -60px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(37, 99, 235, .55), rgba(37, 99, 235, 0)); pointer-events: none; }
-.badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #DCE6FF; font-size: 12px; font-weight: 700; position: relative; z-index: 1; }
-.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #5B9DFF; }
+.badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(255, 255, 255, .16); color: #fff; font-size: 12.5px; font-weight: 700; position: relative; z-index: 1; }
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #7DB4FF; }
 .s-title { margin: 12px 0 0; font-size: 24px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.22; position: relative; z-index: 1; }
 .s-sub { margin: 4px 0 0; color: #AFC0E4; font-size: 13.5px; position: relative; z-index: 1; font-variant-numeric: tabular-nums; }
 .s-car { align-self: center; width: 108%; max-width: 440px; aspect-ratio: 16 / 9; margin: -14px -4% 2px; position: relative; z-index: 1; pointer-events: none; }
@@ -299,13 +299,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* 차이점 비교 */
 .compare { display: grid; gap: 12px; }
 @media (min-width: 768px) { .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
-.cmp { min-width: 0; border-radius: var(--r); background: var(--bg); border: 1px solid var(--line); padding: 18px; }
-.cmp h3 { margin: 0 0 14px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
-.cmp h3 .metal { width: 36px; height: 36px; border-radius: 11px; }
-.cmp h3 .metal svg { width: 19px; height: 19px; }
+/* 2026-12-28 사용자: "조금 더 사이즈 키워서 더 보기 좋게" — 아이콘 36→52px, 제목 17→22px, 본문도 한 단계 키움 */
+.cmp { min-width: 0; border-radius: var(--r); background: var(--bg); border: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; }
+.cmp .cmp-row { flex: 1 1 auto; }   /* 옆 카드와 상자 아래끝을 맞춘다 */
+.cmp h3 { margin: 0 0 16px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 12px; }
+.cmp h3 .metal { width: 52px; height: 52px; border-radius: 15px; }
+.cmp h3 .metal svg { width: 26px; height: 26px; }
+@media (max-width: 767px) { .cmp { padding: 18px; } .cmp h3 { font-size: 20px; } .cmp h3 img.ic, .cmp h3 .metal { width: 44px; height: 44px; } }
 .cmp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.cmp-row > div { border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.5; }
-.cmp-row span { display: block; margin-bottom: 3px; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
+.cmp-row > div { border-radius: 12px; padding: 13px 14px; font-size: 15px; line-height: 1.5; }
+.cmp-row span { display: block; margin-bottom: 4px; font-size: 12.5px; font-weight: 700; letter-spacing: .02em; }
 .cmp-row .before { background: var(--soft); color: var(--sub); }
 .cmp-row .before span { color: var(--muted); }
 .cmp-row .after { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
@@ -324,6 +327,7 @@ a:hover .thumb .play { transform: scale(1.08); }
 .thumb .new { position: absolute; left: 12px; top: 12px; height: 24px; padding: 0 9px; border-radius: 999px; background: #F04438; color: #fff; font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; }
 .vfeat .vt { margin-top: 10px; font-size: 18px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; }
 .vlist { display: grid; gap: 12px; align-content: start; min-width: 0; }
+@media (min-width: 1100px) { .vlist { align-content: space-between; } }   /* 오른쪽 마지막 영상 아래끝 = 왼쪽 큰 영상 제목 아래끝 (2026-12-28 줄 맞춤) */
 @media (max-width: 1099px) { .vlist { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(-1 * max(var(--gut), env(safe-area-inset-left, 0px))); padding: 0 max(var(--gut), env(safe-area-inset-left, 0px)); scroll-padding: 0 max(var(--gut), env(safe-area-inset-left, 0px)); } .vlist::-webkit-scrollbar { display: none; } }
 .vrow { display: flex; gap: 12px; align-items: center; min-width: 0; }
 @media (max-width: 1099px) { .vrow { flex: 0 0 220px; flex-direction: column; align-items: stretch; gap: 8px; scroll-snap-align: start; } }
@@ -331,17 +335,21 @@ a:hover .thumb .play { transform: scale(1.08); }
 @media (max-width: 1099px) { .vrow .thumb { width: 100%; } }
 .vrow .thumb .play { width: 38px; height: 38px; margin: -19px 0 0 -19px; } .vrow .thumb .play svg { width: 15px; height: 15px; margin-left: 2px; }
 .vrow .vt { min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.vfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding: 14px 16px; border-radius: 18px; background: var(--soft); }
+/* 2026-12-28 사용자: "조금 더 간결하게 리뷰 및 프로모션 영상 보러가기 클릭 버튼 넣어서" — 채널 소개 줄을 빼고 버튼 하나로. PC 는 제목 오른쪽, 휴대폰·태블릿은 영상 아래 가로 전체 */
+.vhead { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.vhead .vbtn { flex: 0 0 auto; }
+.vfoot { display: none; margin-top: 18px; }
+@media (max-width: 1099px) { .vhead .vbtn { display: none; } .vfoot { display: flex; } .vfoot .vbtn { flex: 1 1 100%; height: 50px; font-size: 15px; } }
+.vb-yt { width: 22px; height: 16px; flex: 0 0 auto; }
 .vinfo { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .vinfo .metal { width: 44px; height: 44px; border-radius: 14px; }
 .vinfo .metal svg { width: 22px; height: 22px; }
 .vinfo b { display: block; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
 .vinfo div > span { display: block; color: var(--sub); font-size: 12.5px; }
-.vbtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 42px; padding: 0 18px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; transition: transform .15s, filter .15s; }
+.vbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; transition: transform .15s, filter .15s; }
 .vbtn:hover { filter: brightness(1.2); }
 .vbtn:active { transform: scale(.98); }
-/* 휴대폰·좁은 화면: 채널 바로가기 버튼을 줄 폭 전체로 (사용자 2026-12-15) */
-@media (max-width: 767px) { .vbtn { flex: 1 1 100%; height: 48px; font-size: 15px; } }
+/* 휴대폰·좁은 화면: 영상 보러가기 버튼은 줄 폭 전체 (사용자 2026-12-15) — 위 .vfoot 규칙 */
 .vempty { border-radius: 18px; border: 1px dashed #D5DBE3; padding: 26px 18px; text-align: center; color: var(--sub); font-size: 14px; }
 
 /* 질문 + 상담 신청: 넓은 화면에서 나란히 */
@@ -504,14 +512,14 @@ a:hover .thumb .play { transform: scale(1.08); }
 
     <!-- 5. 영상 -->
     <section class="sec pad" id="videos" aria-labelledby="videos-title">
-      <div class="sec-head">
-        <p class="eyebrow">영상 가이드</p>
-        <h2 id="videos-title">출고 리뷰와 프로모션,<br>영상으로 먼저 보세요</h2>
+      <div class="sec-head vhead">
+        <div><p class="eyebrow">영상 가이드</p>
+        <h2 id="videos-title">출고 리뷰 · 프로모션 영상</h2></div>
+        <a class="vbtn js-ch" href="https://www.youtube.com/channel/UChN4F-BLxGV06MZ2b-B8Izw" target="_blank" rel="noopener"><svg class="vb-yt" viewBox="0 0 68 48" aria-hidden="true"><path fill="#FF0000" d="M66.5 7.7c-.8-2.9-2.5-5.4-5.4-6.2C55.8.1 34 0 34 0S12.2.1 6.9 1.5C4 2.3 2.3 4.8 1.5 7.7 0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 2.5 5.4 5.4 6.2C12.2 47.9 34 48 34 48s21.8-.1 27.1-1.5c2.9-.8 4.6-3.3 5.4-6.2C68 35 68 24 68 24s0-11-1.5-16.3z"/><path fill="#fff" d="M45 24 27 14v20z"/></svg>리뷰 및 프로모션 영상 보러가기 <span aria-hidden="true">›</span></a>
       </div>
       <div class="vgrid" id="vgrid"><div class="vempty">영상을 불러오는 중이에요</div></div>
       <div class="vfoot">
-        <div class="vinfo"><img class="ch-logo" src="icons/channel-logo.webp" alt="김대리의 차 이야기 채널 로고" width="48" height="48"><div><b id="ch-name"></b><span>신차 프로모션 · 옵션 정리 · 차량 관리 꿀팁</span></div></div>
-        <a class="vbtn" id="ch-link" href="#" target="_blank" rel="noopener">유튜브 채널 바로가기 <span aria-hidden="true">›</span></a>
+        <a class="vbtn js-ch" href="https://www.youtube.com/channel/UChN4F-BLxGV06MZ2b-B8Izw" target="_blank" rel="noopener"><svg class="vb-yt" viewBox="0 0 68 48" aria-hidden="true"><path fill="#FF0000" d="M66.5 7.7c-.8-2.9-2.5-5.4-5.4-6.2C55.8.1 34 0 34 0S12.2.1 6.9 1.5C4 2.3 2.3 4.8 1.5 7.7 0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 2.5 5.4 5.4 6.2C12.2 47.9 34 48 34 48s21.8-.1 27.1-1.5c2.9-.8 4.6-3.3 5.4-6.2C68 35 68 24 68 24s0-11-1.5-16.3z"/><path fill="#fff" d="M45 24 27 14v20z"/></svg>리뷰 및 프로모션 영상 보러가기 <span aria-hidden="true">›</span></a>
       </div>
     </section>
 
@@ -682,7 +690,7 @@ var CONFIG = {
 
   /* 5. 영상: videos.json (평일 아침 자동 업데이트가 채널 '동영상' 화면을 읽어 올림) → 최신 1개 크게 + 4개 카드. 누르면 유튜브에서 열린다 */
   var ch = CONFIG.channel, playIcon = '<svg class="yt" viewBox="0 0 68 48" aria-hidden="true"><path class="yt-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"/><path fill="#fff" d="M45 24 27 14v20z"/></svg>';   // 유튜브 원래 재생 버튼 모양 (사용자 2026-12-15)
-  $('#ch-name').textContent = ch.name; $('#ch-link').href = ch.url;
+  $$('.js-ch').forEach(function (a) { a.href = ch.url; a.setAttribute('aria-label', ch.name + ' 유튜브 채널에서 리뷰 및 프로모션 영상 보기'); });
   function ytId(url) { var m = String(url).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : null; }
   function thumb(id, big, isNew) { return '<span class="thumb"><img src="https://i.ytimg.com/vi/' + id + '/' + (big ? 'hqdefault' : 'mqdefault') + '.jpg" alt="" loading="lazy" onerror="this.remove()">' + (isNew ? '<span class="new">NEW</span>' : '') + playIcon + '</span>'; }
   function watch(v) { return v.short ? 'https://www.youtube.com/shorts/' + v.id : 'https://www.youtube.com/watch?v=' + v.id; }
