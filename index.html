@@ -292,6 +292,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .q:hover { color: var(--ink); }
 .q:hover .metal { transform: translateY(-2px) rotate(-3deg); }
 .q:active { transform: scale(.95); }
+/* 2026-12-28 사용자: "왼쪽부터 차례대로 하나씩 반짝이는 느낌" — 빠른상담 → 할인표 → 영상 보기 → FAQ 순서로 아이콘이 톡 커지며 빛나고 별이 반짝 */
+.q { position: relative; }
+.q img.ic { animation: q-pop 4s ease-in-out infinite; }
+.q::after { content: ""; position: absolute; left: calc(50% + 14px); top: 2px; width: 16px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFC531' d='M12 0c.9 6.2 5.1 10.6 12 12-6.9 1.4-11.1 5.8-12 12-.9-6.2-5.1-10.6-12-12C6.9 10.6 11.1 6.2 12 0z'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0; transform: scale(.2) rotate(0deg); pointer-events: none; animation: q-star 4s ease-in-out infinite; }
+@media (min-width: 768px) { .q::after { left: calc(50% + 20px); top: 8px; width: 20px; height: 20px; } }
+.q:nth-child(2) img.ic, .q:nth-child(2)::after { animation-delay: .6s; }
+.q:nth-child(3) img.ic, .q:nth-child(3)::after { animation-delay: 1.2s; }
+.q:nth-child(4) img.ic, .q:nth-child(4)::after { animation-delay: 1.8s; }
+@keyframes q-pop { 0%, 22%, 100% { scale: 1; filter: none; } 8% { scale: 1.14; filter: brightness(1.12) drop-shadow(0 6px 12px rgba(37,99,235,.35)); } 15% { scale: .97; } }
+@keyframes q-star { 0%, 20%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); } 7% { opacity: 1; transform: scale(1.1) rotate(45deg); } 13% { opacity: .9; transform: scale(.8) rotate(90deg); } }
+@media (prefers-reduced-motion: reduce) { .q img.ic, .q::after { animation: none; } .q::after { display: none; } }
 .q .metal { width: 54px; height: 54px; border-radius: 17px; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
 .q .metal svg { width: 26px; height: 26px; }
 @media (min-width: 768px) { .q .metal { width: 68px; height: 68px; border-radius: 21px; } .q .metal svg { width: 32px; height: 32px; } }
@@ -508,7 +519,7 @@ a:hover .thumb .play { transform: scale(1.08); }
     <nav class="quick pad" aria-label="바로가기">
       <a class="q" href="#consultation-form"><img class="ic" src="icons/quick-consult.svg" alt="" width="68" height="68">빠른상담</a>
       <a class="q js-home" href="https://newcarstory.com/discount/"><img class="ic" src="icons/discount.svg" alt="" width="68" height="68">할인표</a>
-      <a class="q" href="#videos"><img class="ic" src="icons/video-guide.svg" alt="" width="68" height="68">영상가이드</a>
+      <a class="q" href="#videos"><img class="ic" src="icons/video-guide.svg" alt="" width="68" height="68">영상 보기</a>
       <a class="q" href="#faq"><img class="ic" src="icons/faq.svg" alt="" width="68" height="68">FAQ</a>
     </nav>
 
