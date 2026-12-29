@@ -16,8 +16,8 @@
 - [아우디 리스·장기렌트](https://newcarstory.com/lease/audi/): 최대 4,202만원 + α. A8 4,202만원, Q7 2,500만원, A6 2,100만원, Q8 2,000만원, 이트론 GT 2,000만원 (재고는 문의)
 - [렉서스 리스·장기렌트](https://newcarstory.com/lease/lexus/): 최대 100만원 + α. UX 100만원, NX 100만원, RX 100만원 (재고는 문의)
 - [현대 리스·장기렌트](https://newcarstory.com/lease/hyundai/): 최대 600만원 + α. 그랜저 600만원, 팰리세이드 400만원, 쏘나타 200만원, 아이오닉 9 200만원, 넥쏘 200만원
-- [기아 리스·장기렌트](https://newcarstory.com/lease/kia/): 최대 300만원 + α. K9 300만원, 타스만 300만원, 봉고 1톤 200만원, K8 150만원, 카니발 150만원
-- [제네시스 리스·장기렌트](https://newcarstory.com/lease/genesis/): 최대 599만원 + α. G80 599만원, GV70 392만원
+- [기아 리스·장기렌트](https://newcarstory.com/lease/kia/): 최대 500만원 + α. K9 500만원, 타스만 300만원, 봉고 1톤 200만원, K8 150만원, 카니발 150만원
+- [제네시스 리스·장기렌트](https://newcarstory.com/lease/genesis/): 최대 596만원 + α. G80 596만원, GV70 392만원
 
 ## 페이지
 - [메인 · 상담 안내](https://newcarstory.com/)
